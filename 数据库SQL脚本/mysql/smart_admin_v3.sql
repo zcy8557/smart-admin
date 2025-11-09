@@ -118,7 +118,7 @@ CREATE TABLE `t_config`  (
 -- Records of t_config
 -- ----------------------------
 INSERT INTO `t_config` VALUES (1, '万能密码', 'super_password', '1024ok', '一路春光啊一路荆棘呀惊鸿一般短暂如夏花一样绚烂这是一个不能停留太久的世界，一路春光啊一路荆棘呀惊鸿一般短暂如夏花一样绚烂这是一个不能停留太久的世界啊', '2024-09-03 21:27:03', '2021-12-16 23:32:46');
-INSERT INTO `t_config` VALUES (2, '三级等保', 'level3_protect_config', '{\n	\"fileDetectFlag\":true,\n	\"loginActiveTimeoutMinutes\":30,\n	\"loginFailLockMinutes\":30,\n	\"loginFailMaxTimes\":3,\n	\"maxUploadFileSizeMb\":30,\n	\"passwordComplexityEnabled\":true,\n	\"regularChangePasswordMonths\":3,\n	\"regularChangePasswordNotAllowRepeatTimes\":3,\n	\"twoFactorLoginEnabled\":false\n}', 'SmartJob Sample2 update', '2024-09-03 21:49:23', '2024-08-13 11:44:49');
+INSERT INTO `t_config` VALUES (2, '三级等保', 'level3_protect_config', '{\n    \"fileDetectFlag\":true,\n    \"loginActiveTimeoutMinutes\":30,\n    \"loginFailLockMinutes\":30,\n    \"loginFailMaxTimes\":3,\n    \"maxUploadFileSizeMb\":30,\n    \"passwordComplexityEnabled\":true,\n    \"regularChangePasswordMonths\":3,\n    \"regularChangePasswordNotAllowRepeatTimes\":3,\n    \"twoFactorLoginEnabled\":false\n}', 'SmartJob Sample2 update', '2024-09-03 21:49:23', '2024-08-13 11:44:49');
 
 -- ----------------------------
 -- Table structure for t_data_tracer
@@ -274,7 +274,26 @@ INSERT INTO `t_employee`(`employee_id`, `employee_uid`, `login_name`, `login_pwd
 INSERT INTO `t_employee`(`employee_id`, `employee_uid`, `login_name`, `login_pwd`, `actual_name`, `avatar`, `gender`, `phone`, `department_id`, `position_id`, `email`, `disabled_flag`, `deleted_flag`, `administrator_flag`, `remark`, `update_time`, `create_time`) VALUES (67, '39cb2c7de94141d6824e9a167912c23d', 'chuxiao', '$argon2id$v=19$m=16384,t=2,p=1$/BdtVk/U5utWvple9bfCQw$eK8JjH+cei7gNQwPDDdP5ACQT3qkYvz5Qk4k016jRpU', '初晓', NULL, 1, '13123123123', 1, 2, NULL, 1, 0, 0, NULL, '2025-07-15 10:19:23', '2022-10-04 21:33:50');
 INSERT INTO `t_employee`(`employee_id`, `employee_uid`, `login_name`, `login_pwd`, `actual_name`, `avatar`, `gender`, `phone`, `department_id`, `position_id`, `email`, `disabled_flag`, `deleted_flag`, `administrator_flag`, `remark`, `update_time`, `create_time`) VALUES (68, '2aaf8c8c393c46b080aca86179388d7e', 'xuanpeng', '$argon2id$v=19$m=16384,t=2,p=1$ldHEjEwCWur/RnSy0JmFJQ$nlhVYiFMELToZ9nXI5QxG4maTV/L7pyPU0GRv3+s+tg', '玄朋', NULL, 1, '13123123124', 1, 3, NULL, 0, 0, 0, NULL, '2025-07-15 10:19:23', '2022-10-04 21:33:50');
 
-
+-- ----------------------------
+-- Table structure for t_employee_bank_info
+-- ----------------------------
+DROP TABLE IF EXISTS `t_employee_bank_info`;
+CREATE TABLE `t_employee_bank_info`  (
+  `bank_info_id` bigint(0) NOT NULL AUTO_INCREMENT COMMENT '银行账户ID',
+  `employee_id` bigint(0) NOT NULL COMMENT '员工ID',
+  `bank_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '银行名称',
+  `account_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '账户名称',
+  `account_number` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '账号',
+  `branch` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '支行',
+  `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
+  `default_flag` tinyint(1) NOT NULL DEFAULT 0 COMMENT '是否默认账户',
+  `disabled_flag` tinyint(1) NOT NULL DEFAULT 0 COMMENT '禁用状态',
+  `deleted_flag` tinyint(1) NOT NULL DEFAULT 0 COMMENT '删除状态',
+  `create_time` datetime(0) NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime(0) NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP(0) COMMENT '更新时间',
+  PRIMARY KEY (`bank_info_id`) USING BTREE,
+  INDEX `idx_employee_id`(`employee_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '员工银行账户信息' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Table structure for t_feedback
