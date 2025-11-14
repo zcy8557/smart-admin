@@ -94,6 +94,46 @@ public class EmployeeEntity {
      */
     private String remark;
 
+    /**
+     * 学历
+     */
+    private String education;
+
+    /**
+     * 职称
+     */
+    private String titleDegree;
+
+    /**
+     * 职务
+     */
+    private String duty;
+
+    /**
+     * 专业
+     */
+    private String major;
+
+    /**
+     * 手机号
+     */
+    private String mobile;
+
+    /**
+     * 岗位
+     */
+    private String post;
+
+    /**
+     * 地址
+     */
+    private String address;
+
+    /**
+     * 我的组织ID
+     */
+    private Long myorgId;
+
     private LocalDateTime updateTime;
 
     private LocalDateTime createTime;

@@ -54,6 +54,11 @@ public interface EmployeeDao extends BaseMapper<EmployeeEntity> {
     EmployeeEntity getByPhone(@Param("phone") String phone, @Param("deletedFlag") Boolean deletedFlag);
 
     /**
+     * 通过手机号查询 (mobile字段)
+     */
+    EmployeeEntity getByMobile(@Param("mobile") String mobile, @Param("deletedFlag") Boolean deletedFlag);
+
+    /**
      * 通过邮箱账号查询
      */
     EmployeeEntity getByEmail(@Param("email") String email, @Param("deletedFlag") Boolean deletedFlag);

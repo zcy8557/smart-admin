@@ -53,4 +53,36 @@ public class EmployeeUpdateCenterForm {
     @Schema(description = "备注")
     @Length(max = 200, message = "备注最多200字符")
     private String remark;
+
+    @Schema(description = "学历")
+    @Length(max = 50, message = "学历最多50字符")
+    private String education;
+
+    @Schema(description = "职称")
+    @Length(max = 50, message = "职称最多50字符")
+    private String titleDegree;
+
+    @Schema(description = "职务")
+    @Length(max = 50, message = "职务最多50字符")
+    private String duty;
+
+    @Schema(description = "专业")
+    @Length(max = 50, message = "专业最多50字符")
+    private String major;
+
+    @Schema(description = "手机号")
+    @Length(max = 15, message = "手机号最多15字符")
+    private String mobile;
+
+    @Schema(description = "岗位")
+    @Length(max = 50, message = "岗位最多50字符")
+    private String post;
+
+    @Schema(description = "地址")
+    @Length(max = 255, message = "地址最多255字符")
+    private String address;
+
+    @Schema(description = "我的组织ID")
+    private Long myorgId;
+
 }
