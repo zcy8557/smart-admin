@@ -42,7 +42,7 @@ router.beforeEach(async (to, from, next) => {
   const token = localRead(LocalStorageKeyConst.USER_TOKEN);
   if (!token) {
     useUserStore().logout();
-    if (to.path === PAGE_PATH_LOGIN) {
+    if (to.path === PAGE_PATH_LOGIN || to.path === '/register') {
       next();
     } else {
       next({ path: PAGE_PATH_LOGIN });
