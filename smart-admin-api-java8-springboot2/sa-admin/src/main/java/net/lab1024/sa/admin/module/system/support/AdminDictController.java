@@ -3,6 +3,7 @@ package net.lab1024.sa.admin.module.system.support;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import net.lab1024.sa.base.common.annoation.NoNeedLogin;
 import net.lab1024.sa.base.common.controller.SupportBaseController;
 import net.lab1024.sa.base.common.domain.PageResult;
 import net.lab1024.sa.base.common.domain.ResponseDTO;
@@ -38,12 +39,14 @@ public class AdminDictController extends SupportBaseController {
 
     @Operation(summary = "获取全部数据（供前端缓存使用） @author 1024创新实验室-主任-卓大")
     @GetMapping("/dict/getAllDictData")
+    @NoNeedLogin
     public ResponseDTO<List<DictDataVO>> getAll() {
         return ResponseDTO.ok(dictService.getAll());
     }
 
     @Operation(summary = "获取所有字典code @author 1024创新实验室-主任-卓大")
     @GetMapping("/dict/getAllDict")
+    @NoNeedLogin
     public ResponseDTO<List<DictVO>> getAllDict() {
         return ResponseDTO.ok(dictService.getAllDict());
     }

@@ -18,4 +18,13 @@ export const loginRouters = [
       hideInMenu: true,
     },
   },
+  {
+    path: '/register',
+    name: 'Register',
+    component: () => import('/@/views/system/register/index.vue'),
+    meta: {
+      title: '注册',
+      hideInMenu: true,
+    },
+  },
 ];

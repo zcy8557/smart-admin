@@ -53,6 +53,15 @@ export const useDictStore = defineStore({
       }
       return result.join(DICT_SPLIT);
     },
+    // 从 API 加载所有字典数据
+    async loadDictData() {
+      try {
+        const response = await dictApi.getAllDictData();
+        this.initData(response.data);
+      } catch (error) {
+        smartSentry.captureError(error);
+      }
+    },
     // 刷新字典
     async refreshData(){
       try{
