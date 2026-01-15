@@ -130,6 +130,13 @@ public class EmployeeService {
         if (null != employeeEntity) {
             return ResponseDTO.userErrorParam("手机号已存在");
         }
+        // 校验手机号是否存在 (mobile字段)
+        if (employeeAddForm.getMobile() != null && !employeeAddForm.getMobile().trim().isEmpty()) {
+            employeeEntity = employeeDao.getByMobile(employeeAddForm.getMobile(), null);
+            if (null != employeeEntity) {
+                return ResponseDTO.userErrorParam("手机号(mobile)已存在");
+            }
+        }
         // 部门是否存在
         Long departmentId = employeeAddForm.getDepartmentId();
         DepartmentEntity department = departmentDao.selectById(departmentId);
@@ -173,7 +180,7 @@ public class EmployeeService {
         }
 
         // 检查唯一性
-        ResponseDTO<String> checkResponse = checkUniqueness(employeeId, employeeUpdateForm.getLoginName(), employeeUpdateForm.getPhone(), employeeUpdateForm.getEmail());
+        ResponseDTO<String> checkResponse = checkUniqueness(employeeId, employeeUpdateForm.getLoginName(), employeeUpdateForm.getPhone(), employeeUpdateForm.getEmail(), employeeUpdateForm.getMobile());
         if (!checkResponse.getOk()) {
             return checkResponse;
         }
@@ -203,7 +210,7 @@ public class EmployeeService {
         }
 
         // 检查唯一性 登录账号不能修改则不需要检查
-        ResponseDTO<String> checkResponse = checkUniqueness(employeeId, "", updateCenterForm.getPhone(), updateCenterForm.getEmail());
+        ResponseDTO<String> checkResponse = checkUniqueness(employeeId, "", updateCenterForm.getPhone(), updateCenterForm.getEmail(), updateCenterForm.getMobile());
         if (!checkResponse.getOk()) {
             return checkResponse;
         }
@@ -224,7 +231,7 @@ public class EmployeeService {
     /**
      * 检查唯一性
      */
-    private ResponseDTO<String> checkUniqueness(Long employeeId, String loginName, String phone, String email) {
+    private ResponseDTO<String> checkUniqueness(Long employeeId, String loginName, String phone, String email, String mobile) {
         EmployeeEntity existEntity = employeeDao.getByLoginName(loginName, null);
         if (null != existEntity && !Objects.equals(existEntity.getEmployeeId(), employeeId)) {
             return ResponseDTO.userErrorParam("登录名重复");
@@ -233,6 +240,14 @@ public class EmployeeService {
         existEntity = employeeDao.getByPhone(phone, null);
         if (null != existEntity && !Objects.equals(existEntity.getEmployeeId(), employeeId)) {
             return ResponseDTO.userErrorParam("手机号已存在");
+        }
+
+        // 校验手机号是否存在 (mobile字段)
+        if (mobile != null && !mobile.trim().isEmpty()) {
+            existEntity = employeeDao.getByMobile(mobile, null);
+            if (null != existEntity && !Objects.equals(existEntity.getEmployeeId(), employeeId)) {
+                return ResponseDTO.userErrorParam("手机号(mobile)已存在");
+            }
         }
 
         existEntity = employeeDao.getByEmail(email, null);

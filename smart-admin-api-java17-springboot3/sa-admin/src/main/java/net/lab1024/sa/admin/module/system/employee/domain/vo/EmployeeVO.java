@@ -65,4 +65,28 @@ public class EmployeeVO {
     @Schema(description = "邮箱")
     private String email;
 
+    @Schema(description = "学历")
+    private String education;
+
+    @Schema(description = "职称")
+    private String titleDegree;
+
+    @Schema(description = "职务")
+    private String duty;
+
+    @Schema(description = "专业")
+    private String major;
+
+    @Schema(description = "手机号")
+    private String mobile;
+
+    @Schema(description = "岗位")
+    private String post;
+
+    @Schema(description = "地址")
+    private String address;
+
+    @Schema(description = "我的组织ID")
+    private Long myorgId;
+
 }

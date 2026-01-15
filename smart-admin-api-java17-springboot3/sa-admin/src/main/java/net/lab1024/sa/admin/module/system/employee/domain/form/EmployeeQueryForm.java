@@ -37,4 +37,7 @@ public class EmployeeQueryForm extends PageParam {
     @Schema(description = "删除标识", hidden = true)
     private Boolean deletedFlag;
 
+    @Schema(description = "我的组织ID")
+    private Long myorgId;
+
 }
