@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="net.lab1024.sa.admin.module.system.account.bankinfo.dao.BankInfoDao">
+
+    <select id="queryList" resultType="net.lab1024.sa.admin.module.system.account.bankinfo.domain.vo.BankInfoVO">
+        SELECT * FROM t_employee_bank_info
+        <where>
+            deleted_flag = 0
+            AND employee_id = #{employeeId}
+            <if test="keywords != null and keywords != ''">
+                AND (
+                    INSTR(bank_name, #{keywords}) > 0
+                    OR INSTR(account_name, #{keywords}) > 0
+                    OR INSTR(account_number, #{keywords}) > 0
+                )
+            </if>
+        </where>
+        ORDER BY default_flag DESC, create_time DESC
+    </select>
+
+    <select id="selectByIdAndEmployee" resultType="net.lab1024.sa.admin.module.system.account.bankinfo.domain.entity.BankInfoEntity">
+        SELECT * FROM t_employee_bank_info
+        WHERE bank_info_id = #{bankInfoId}
+        AND employee_id = #{employeeId}
+        AND deleted_flag = 0
+    </select>
+
+    <select id="checkAccountNumberExists" resultType="java.lang.Integer">
+        SELECT COUNT(1) FROM t_employee_bank_info
+        WHERE employee_id = #{employeeId}
+        AND account_number = #{accountNumber}
+        AND deleted_flag = 0
+        <if test="bankInfoId != null">
+            AND bank_info_id != #{bankInfoId}
+        </if>
+    </select>
+
+</mapper>

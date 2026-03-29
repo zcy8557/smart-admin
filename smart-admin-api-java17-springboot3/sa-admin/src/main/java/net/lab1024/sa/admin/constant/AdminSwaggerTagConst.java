@@ -35,6 +35,8 @@ public class AdminSwaggerTagConst extends SwaggerTagConst {
 
         public static final String SYSTEM_EMPLOYEE = "系统-员工管理";
 
+        public static final String SYSTEM_BANK_INFO = "系统-员工银行账户";
+
         public static final String SYSTEM_DEPARTMENT = "系统-部门管理";
 
         public static final String SYSTEM_MENU = "系统-菜单";
